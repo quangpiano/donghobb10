@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget xmlns="http://w3.org"
+        xmlns:rim="http://blackberry.com"
+        version="1.0.0.0"
+        id="com.user.donghoden">
+  
+  <name>Đồng Hồ Đen</name>
+  <description>Đồng hồ số, báo thức và bấm giờ tối giản</description>
+  <author>User</author>
+
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+
+  <rim:orientation mode="auto"/>
+  <preference name="BackgroundColor" value="#000000"/>
+  <preference name="HideMousePointer" value="true"/>
+  
+  <rim:permissions>
+    <rim:permit>run_when_backgrounded</rim:permit>
+  </rim:permissions>
+</widget>
