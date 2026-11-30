@@ -1,0 +1,34 @@
+name: Build BB10 BAR
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Tải mã nguồn về máy ảo
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '10'
+
+      - name: Tải BB10 WebWorks SDK
+        run: |
+          wget -q https://archive.org
+          tar -xzf webworks-sdk-linux.tar.gz -C $HOME/
+
+      - name: Đóng gói thành file .bar
+        run: |
+          zip -r app.zip www/ config.xml 120px-Apple_Clock_icon.svg.png
+          $HOME/webworks-sdk/bbwp app.zip -o ./output
+
+      - name: Xuất file .bar
+        uses: actions/upload-artifact@v4
+        with:
+          name: bb10-app-bar
+          path: ./output/*.bar
